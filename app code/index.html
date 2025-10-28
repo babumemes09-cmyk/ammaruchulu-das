@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amma ruchulu</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Razorpay checkout script (used for client-side checkout). Replace keys server-side as required -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Firebase (only if using Firestore saving). Include below if you plan to use Firebase. -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Amma ruchulu logo" class="logo" />
+    <h1>Amma ruchulu</h1>
+  </header>
+
+  <main class="container">
+    <!-- AUTH -->
+    <section id="authSection" class="card auth-card">
+      <div id="authForms">
+        <div class="tabs">
+          <button id="showLogin" class="tab active">Login</button>
+          <button id="showSignup" class="tab">Signup</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <input id="loginPhone" placeholder="Phone" required />
+          <input id="loginPass" type="password" placeholder="Password" required />
+          <button type="submit" class="btn primary">Login</button>
+        </form>
+
+        <form id="signupForm" class="form hidden">
+          <input id="signupName" placeholder="Full name" required />
+          <input id="signupPhone" placeholder="Phone" required />
+          <input id="signupPass" type="password" placeholder="Password" required />
+          <button type="submit" class="btn primary">Create account</button>
+        </form>
+
+        <p class="muted">Logged in as: <span id="currentUser">None</span></p>
+        <button id="logoutBtn" class="btn" style="display:none">Logout</button>
+      </div>
+    </section>
+
+    <!-- FILTERS + MENU -->
+    <section class="card">
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Search dishes..." />
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+
+      <h2>Menu</h2>
+      <div id="menuGrid" class="items"></div>
+    </section>
+
+    <!-- CART -->
+    <aside class="card cart-card">
+      <h3>Your Cart</h3>
+      <ul id="cartList" class="cart-list"></ul>
+
+      <div class="cart-summary">
+        <div>Subtotal: <span id="subtotal">₹0</span></div>
+        <div>Delivery: <span id="deliveryFee">₹30</span></div>
+        <div><strong>Total: <span id="totalAmount">₹0</span></strong></div>
+      </div>
+
+      <div class="cart-actions">
+        <button id="saveOrderBtn" class="btn primary">Save Order (Firestore)</button>
+        <button id="payBtn" class="btn pay">Pay with Razorpay</button>
+      </div>
+
+      <hr />
+      <h4>Order History (Local)</h4>
+      <ul id="localOrders"></ul>
+    </aside>
+
+    <!-- ORDER TRACKING -->
+    <section id="trackingSection" class="card hidden">
+      <h2>Order Tracking</h2>
+      <div id="trackingInfo">
+        <p>Order ID: <span id="trackOrderId">—</span></p>
+        <p>ETA: <span id="trackETA">—</span></p>
+        <ol id="statusTimeline" class="timeline">
+          <!-- status items injected here -->
+        </ol>
+        <button id="closeTracking" class="btn">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

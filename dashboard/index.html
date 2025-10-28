@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amma Ruchulu Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Amma Ruchulu Admin Dashboard</h1>
+    <div id="userArea">
+      <span id="userEmail" style="display:none"></span>
+      <button id="logoutBtn" style="display:none">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Auth -->
+    <section id="authSection" class="card">
+      <h2>Admin Login</h2>
+      <input id="email" type="email" placeholder="Admin email">
+      <input id="password" type="password" placeholder="Password">
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button id="loginBtn">Login</button>
+        <button id="signupBtn">Create Admin (one-time)</button>
+      </div>
+      <p class="note">Only authorized admin should use signup. You may remove signup button after creating first admin.</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" style="display:none">
+      <div class="grid">
+        <div class="card">
+          <h2>Add Product</h2>
+          <input id="productName" placeholder="Product name">
+          <input id="productPrice" type="number" placeholder="Price (INR)">
+          <input id="productImage" type="file" accept="image/*">
+          <button id="addProductBtn">Add Product</button>
+        </div>
+
+        <div class="card">
+          <h2>Products</h2>
+          <div id="productsContainer" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Orders (COD)</h2>
+          <div id="ordersContainer" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Data stored in Firebase Firestore & Storage (India South).</small>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
